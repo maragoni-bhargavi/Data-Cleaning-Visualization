@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Data Cleaning & Visualization Dashboard - Interactive data preprocessing, outlier detection, EDA, and storytelling dashboard.">
+    <title>Data Cleaning & Visualization Studio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js & PapaParse CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- App Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>DataPulse</h2>
+                    <span>Cleaning & Analytics</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="overview">
+                    <i class="fa-solid fa-table-cells"></i>
+                    <span>Overview & Raw Data</span>
+                </button>
+                <button class="nav-item" data-tab="cleaning">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Cleaning Studio</span>
+                </button>
+                <button class="nav-item" data-tab="eda">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>Exploratory Analysis</span>
+                </button>
+                <button class="nav-item" data-tab="charts">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Visual Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="storytelling">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Data Insights</span>
+                </button>
+            </nav>
+
+            <div class="dataset-selector-box">
+                <label for="datasetSelect"><i class="fa-solid fa-database"></i> Active Dataset</label>
+                <select id="datasetSelect" class="custom-select">
+                    <option value="raw_sample">Raw Sample (Messy E-Commerce)</option>
+                    <option value="custom">Upload Custom CSV...</option>
+                </select>
+                <input type="file" id="fileUpload" accept=".csv" class="hidden-file-input">
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="btnExportCSV" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-download"></i> Export Clean CSV
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="pageTitle">Dataset Overview & Quality Health</h1>
+                    <p id="pageSubtitle">Inspect missing values, duplicates, and initial anomalies before processing.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="quality-badge" id="qualityBadge">
+                        <span class="badge-label">Data Health:</span>
+                        <span class="badge-value" id="healthScore">74%</span>
+                    </div>
+                    <button id="btnRunFullPipeline" class="btn btn-accent">
+                        <i class="fa-solid fa-bolt"></i> Auto Clean Dataset
+                    </button>
+                </div>
+            </header>
+
+            <!-- Key Performance Indicators (KPI Cards) -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon icon-blue"><i class="fa-solid fa-list-ol"></i></div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Total Records</span>
+                        <h3 class="kpi-value" id="kpiRows">0</h3>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon icon-orange"><i class="fa-solid fa-circle-question"></i></div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Missing Values</span>
+                        <h3 class="kpi-value" id="kpiMissing">0</h3>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon icon-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Outlier Anomalies</span>
+                        <h3 class="kpi-value" id="kpiOutliers">0</h3>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon icon-purple"><i class="fa-solid fa-copy"></i></div>
+                    <div class="kpi-info">
+                        <span class="kpi-label">Duplicates Found</span>
+                        <h3 class="kpi-value" id="kpiDuplicates">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dynamic View Containers -->
+            <div class="content-body">
+                <!-- TAB 1: OVERVIEW & RAW DATA -->
+                <div id="tab-overview" class="tab-pane active">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-table"></i> Data Inspection Table</h3>
+                            <div class="table-controls">
+                                <span class="legend-item"><span class="legend-dot missing-dot"></span> Missing</span>
+                                <span class="legend-item"><span class="legend-dot outlier-dot"></span> Outlier</span>
+                                <span class="legend-item"><span class="legend-dot duplicate-dot"></span> Duplicate</span>
+                                <input type="text" id="tableSearch" placeholder="Filter rows..." class="table-search-input">
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table id="dataTable" class="custom-table">
+                                <thead><tr id="tableHead"></tr></thead>
+                                <tbody id="tableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: CLEANING STUDIO -->
+                <div id="tab-cleaning" class="tab-pane">
+                    <div class="grid-2col">
+                        <!-- Controls Box -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-sliders"></i> Preprocessing Controls</h3>
+                            </div>
+                            <div class="cleaning-controls">
+                                <!-- Missing Values -->
+                                <div class="control-group">
+                                    <h4><i class="fa-solid fa-filter"></i> Missing Value Strategy</h4>
+                                    <select id="missingStrategy" class="custom-select">
+                                        <option value="smart">Smart Hybrid (Inference + Median/Mode)</option>
+                                        <option value="mean">Impute Numeric with Mean</option>
+                                        <option value="median">Impute Numeric with Median</option>
+                                        <option value="drop">Drop Rows with Missing Values</option>
+                                    </select>
+                                </div>
+
+                                <!-- Outlier Handling -->
+                                <div class="control-group">
+                                    <h4><i class="fa-solid fa-chart-line"></i> Outlier Treatment</h4>
+                                    <select id="outlierStrategy" class="custom-select">
+                                        <option value="iqr_cap">Cap Outliers via IQR (1.5x Bounds)</option>
+                                        <option value="zscore_drop">Drop Severe Outliers (Z-score > 3.0)</option>
+                                        <option value="none">Keep Raw Outliers</option>
+                                    </select>
+                                </div>
+
+                                <!-- Deduplication -->
+                                <div class="control-group">
+                                    <h4><i class="fa-solid fa-clone"></i> Deduplication</h4>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="chkDeduplicateRows" checked>
+                                        <label for="chkDeduplicateRows">Remove Exact Row Duplicates</label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="chkDeduplicateIDs" checked>
+                                        <label for="chkDeduplicateIDs">Purge Duplicate Transaction IDs</label>
+                                    </div>
+                                </div>
+
+                                <!-- Text Standardization -->
+                                <div class="control-group">
+                                    <h4><i class="fa-solid fa-font"></i> Text & Date Normalization</h4>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="chkStdCategories" checked>
+                                        <label for="chkStdCategories">Standardize Category Labels & Payment Codes</label>
+                                    </div>
+                                    <div class="checkbox-option">
+                                        <input type="checkbox" id="chkFixDates" checked>
+                                        <label for="chkFixDates">Standardize Date Formats to YYYY-MM-DD</label>
+                                    </div>
+                                </div>
+
+                                <button id="btnApplyCleaning" class="btn btn-success btn-block mt-4">
+                                    <i class="fa-solid fa-play"></i> Apply Selected Cleaning Steps
+                                </button>
+                                <button id="btnResetRaw" class="btn btn-secondary btn-block mt-2">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset to Raw Data
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cleaning Impact Metrics & Comparison -->
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-chart-column"></i> Cleaning Impact Summary</h3>
+                            </div>
+                            <div id="cleaningAuditLog" class="audit-log">
+                                <div class="log-item info">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span>Cleaning Studio ready. Select strategies and click 'Apply' to clean dataset.</span>
+                                </div>
+                            </div>
+                            <div class="chart-box mt-4">
+                                <canvas id="chartCleaningImpact"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: EXPLORATORY DATA ANALYSIS (EDA) -->
+                <div id="tab-eda" class="tab-pane">
+                    <div class="glass-card mb-4">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-square-poll-vertical"></i> Descriptive Statistics Summary</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Metric Name</th>
+                                        <th>Count</th>
+                                        <th>Mean</th>
+                                        <th>Std Dev</th>
+                                        <th>Min</th>
+                                        <th>25% (Q1)</th>
+                                        <th>50% (Median)</th>
+                                        <th>75% (Q3)</th>
+                                        <th>Max</th>
+                                        <th>Skewness</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="edaStatsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-fire-flame-curved"></i> Feature Correlation Matrix</h3>
+                            </div>
+                            <div class="heatmap-container" id="correlationHeatmapContainer"></div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-chart-area"></i> Distribution Explorer</h3>
+                                <select id="distFeatureSelect" class="custom-select small-select"></select>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="chartDistribution"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: VISUAL DASHBOARD -->
+                <div id="tab-charts" class="tab-pane">
+                    <div class="glass-card mb-4">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-screwdriver-wrench"></i> Interactive Chart Builder</h3>
+                        </div>
+                        <div class="chart-builder-controls">
+                            <div class="builder-group">
+                                <label><i class="fa-solid fa-chart-simple"></i> Chart Type</label>
+                                <select id="chartTypeSelect" class="custom-select">
+                                    <option value="bar">Bar Chart</option>
+                                    <option value="line">Line Chart</option>
+                                    <option value="scatter">Scatter Plot</option>
+                                    <option value="doughnut">Doughnut / Pie Chart</option>
+                                </select>
+                            </div>
+                            <div class="builder-group">
+                                <label><i class="fa-solid fa-arrows-left-right"></i> X-Axis Feature</label>
+                                <select id="xAxisSelect" class="custom-select"></select>
+                            </div>
+                            <div class="builder-group">
+                                <label><i class="fa-solid fa-arrows-up-down"></i> Y-Axis Metric</label>
+                                <select id="yAxisSelect" class="custom-select"></select>
+                            </div>
+                            <div class="builder-group">
+                                <label><i class="fa-solid fa-calculator"></i> Aggregation</label>
+                                <select id="aggSelect" class="custom-select">
+                                    <option value="sum">Sum</option>
+                                    <option value="mean">Average</option>
+                                    <option value="count">Record Count</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-chart-line"></i> Custom Dynamic Chart</h3>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="chartCustom"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="glass-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-boxes-packing"></i> Category Revenue Breakdown</h3>
+                            </div>
+                            <div class="chart-box">
+                                <canvas id="chartCategorySales"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: DATA STORYTELLING -->
+                <div id="tab-storytelling" class="tab-pane">
+                    <div class="glass-card mb-4">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-book-open"></i> Executive Storytelling & Data Insights Report</h3>
+                        </div>
+                        <p class="section-intro">Automated analytical insights derived after preprocessing, anomaly capping, and statistical analysis.</p>
+                        <div class="story-grid" id="storyCardsGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+Transaction_ID,Date,Customer_ID,Product_Category,Quantity,Unit_Price,Total_Amount,Payment_Method,Customer_Age,Region,Satisfaction_Score
+TX1001,2024-01-05,CUST-802,Electronics,2.0,150.0,300.0,Credit Card,34.0,North,4.5
+TX1002,2024-01-06,CUST-415,Clothing,1.0,45.5,45.5,PayPal,28.0,West,4.0
+TX1003,2024-01-06,CUST-912,Electronics,3.0,120.0,360.0,Credit Card,35.5,South,5.0
+TX1004,2024-01-07,CUST-104,Home & Kitchen,5.0,25.0,125.0,Credit Card,45.0,East,3.5
+TX1005,2024-01-08,CUST-331,Beauty,2.0,35.0,70.0,Debit Card,19.0,North,4.28
+TX1006,2024-01-08,CUST-552,Electronics,1.0,454.875,454.88,Credit Card,52.0,West,1.0
+TX1007,2024-01-09,CUST-774,Clothing,3.0,60.0,180.0,PayPal,31.0,South,4.2
+TX1008,2024-01-10,CUST-209,Electronics,4.0,85.0,340.0,Credit Card,67.0,East,4.8
+TX1009,2024-01-11,CUST-802,Electronics,2.0,150.0,300.0,Credit Card,34.0,North,4.5
+TX1010,2024-01-12,CUST-618,Books,6.0,12.99,77.94,Debit Card,22.0,West,3.8
+TX1011,2024-01-13,CUST-405,Home & Kitchen,2.0,220.0,440.0,PayPal,35.5,North,4.0
+TX1012,2024-01-14,CUST-119,Beauty,1.0,40.0,40.0,Credit Card,29.0,East,4.1
+TX1013,2024-01-15,CUST-883,Clothing,3.0,55.0,165.0,Credit Card,38.0,South,4.2
+TX1014,2024-01-16,CUST-304,Electronics,1.0,454.875,454.88,Credit Card,41.0,West,4.9
+TX1015,2024-01-17,CUST-522,Books,1.0,18.5,18.5,Debit Card,25.0,North,4.0
+TX1016,2024-01-18,CUST-901,Sports & Outdoors,6.0,45.0,270.0,Credit Card,33.0,East,2.0
+TX1017,2024-01-19,CUST-662,Home & Kitchen,2.0,75.0,150.0,PayPal,48.0,South,4.6
+TX1018,2024-01-20,CUST-441,Electronics,1.0,299.99,299.99,Credit Card,36.0,North,3.9
+TX1019,2024-01-21,CUST-733,Beauty,4.0,15.0,60.0,Credit Card,29.0,West,4.7
+TX1020,2024-01-22,CUST-104,Home & Kitchen,5.0,25.0,125.0,Credit Card,45.0,East,3.5
+TX1021,2024-01-23,CUST-815,Sports & Outdoors,2.0,110.0,220.0,PayPal,55.0,South,4.3
+TX1022,2024-01-24,CUST-992,Clothing,2.0,65.0,130.0,Debit Card,30.0,North,4.2
+TX1023,2024-01-25,CUST-381,Books,3.0,14.5,43.5,Credit Card,21.0,West,4.4
+TX1024,2024-01-26,CUST-217,Electronics,1.0,454.875,454.88,Credit Card,39.0,East,4.8
+TX1025,2024-01-27,CUST-504,Beauty,3.0,32.0,96.0,PayPal,42.0,South,3.7
+TX1026,2024-01-28,CUST-611,Clothing,4.0,48.0,192.0,Credit Card,27.0,North,4.2
+TX1027,2024-01-29,CUST-833,Electronics,2.0,450.0,900.0,Debit Card,50.0,West,4.6
+TX1028,2024-01-30,CUST-194,Home & Kitchen,1.0,180.0,180.0,PayPal,36.0,East,4.0
+TX1029,2024-01-31,CUST-721,Books,5.0,15.0,75.0,Credit Card,35.5,South,3.9
+TX1030,2024-02-01,CUST-409,Sports & Outdoors,1.0,350.0,350.0,Credit Card,44.0,North,4.1
+TX1031,2024-02-02,CUST-955,Beauty,3.0,28.0,84.0,Debit Card,32.0,West,4.28
+TX1032,2024-02-03,CUST-134,Electronics,1.0,454.875,454.88,PayPal,29.0,East,4.9
+TX1033,2024-02-04,CUST-677,Clothing,2.0,70.0,140.0,Credit Card,37.0,South,4.3
+TX1034,2024-02-05,CUST-812,Home & Kitchen,4.0,45.0,180.0,Credit Card,51.0,North,3.6
+TX1035,2024-02-06,CUST-288,Books,2.0,20.0,40.0,Debit Card,26.0,West,4.5
+TX1036,2024-02-07,CUST-544,Sports & Outdoors,1.0,180.0,180.0,Credit Card,40.0,East,4.0
+TX1037,2024-02-08,CUST-912,Electronics,3.0,120.0,360.0,Credit Card,34.0,South,5.0
+TX1038,2024-02-09,CUST-350,Beauty,5.0,22.0,110.0,PayPal,33.0,North,4.4
+TX1039,2024-02-10,CUST-789,Electronics,1.0,454.875,454.88,Credit Card,46.0,West,1.5
+TX1040,2024-02-11,CUST-143,Clothing,3.0,50.0,150.0,Debit Card,28.0,East,4.2
+TX1041,2024-02-12,CUST-601,Home & Kitchen,2.0,110.0,220.0,Credit Card,35.5,South,3.9
+TX1042,2024-02-13,CUST-833,Electronics,2.0,450.0,900.0,Debit Card,50.0,West,4.6
+TX1043,2024-02-14,CUST-477,Books,1.0,25.0,25.0,PayPal,31.0,North,4.7
+TX1044,2024-02-15,CUST-920,Sports & Outdoors,2.0,140.0,280.0,Credit Card,38.0,East,4.1
+TX1045,2024-02-16,CUST-255,Beauty,4.0,18.0,72.0,Debit Card,24.0,South,4.0
+TX1046,2024-02-17,CUST-599,Clothing,1.0,85.0,85.0,Credit Card,49.0,North,4.5
+TX1047,2024-02-18,CUST-312,Electronics,2.0,320.0,640.0,PayPal,35.0,West,4.3
+TX1048,2024-02-19,CUST-864,Home & Kitchen,3.0,65.0,195.0,Credit Card,58.0,East,3.8
+TX1049,2024-02-20,CUST-108,Books,2.0,16.0,32.0,Credit Card,23.0,South,4.6
+TX1050,2024-02-21,CUST-744,Sports & Outdoors,1.0,220.0,220.0,Debit Card,43.0,North,4.2
+TX1051,2024-02-22,CUST-491,Beauty,2.0,45.0,90.0,PayPal,30.0,West,4.4
+TX1052,2024-02-23,CUST-633,Electronics,1.0,454.875,454.88,Credit Card,36.0,East,4.8
+TX1053,2024-02-24,CUST-977,Clothing,5.0,38.0,190.0,Credit Card,29.0,South,4.1
+TX1054,2024-02-25,CUST-204,Home & Kitchen,3.0,95.0,285.0,Debit Card,47.0,North,3.7
+TX1055,2024-02-26,CUST-855,Books,4.0,12.0,48.0,PayPal,21.0,West,4.5
+TX1056,2024-02-27,CUST-366,Sports & Outdoors,2.0,95.0,190.0,Credit Card,53.0,East,4.0
+TX1057,2024-02-28,CUST-519,Beauty,1.0,60.0,60.0,Credit Card,34.0,South,4.3
+TX1058,2024-02-29,CUST-188,Electronics,3.0,210.0,630.0,Debit Card,39.0,North,4.6
+TX1059,2024-03-01,CUST-722,Clothing,2.0,55.0,110.0,PayPal,27.0,West,4.2
+TX1060,2024-03-02,CUST-433,Home & Kitchen,1.0,310.0,310.0,Credit Card,41.0,East,3.9
+TX1061,2024-03-03,CUST-904,Books,2.0,19.99,39.98,Credit Card,26.0,South,4.7
+TX1062,2024-03-04,CUST-277,Sports & Outdoors,1.0,450.0,450.0,Debit Card,36.0,North,4.4
+TX1063,2024-03-05,CUST-688,Beauty,3.0,34.0,102.0,PayPal,31.0,West,4.28
+TX1064,2024-03-06,CUST-155,Electronics,1.0,454.875,454.88,Credit Card,48.0,East,4.8
+TX1065,2024-03-07,CUST-844,Clothing,4.0,42.0,168.0,Credit Card,33.0,South,4.1
+TX1066,2024-03-08,CUST-399,Home & Kitchen,2.0,85.0,170.0,Credit Card,52.0,North,4.0
+TX1067,2024-03-09,CUST-577,Books,1.0,22.5,22.5,Debit Card,24.0,West,4.5
+TX1068,2024-03-10,CUST-233,Sports & Outdoors,3.0,75.0,225.0,PayPal,39.0,East,4.2
+TX1069,2024-03-11,CUST-966,Beauty,2.0,50.0,100.0,Credit Card,30.0,South,4.6
+TX1070,2024-03-12,CUST-488,Electronics,1.0,454.875,454.88,Credit Card,45.0,North,4.7
